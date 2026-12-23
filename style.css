@@ -1,0 +1,233 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #090b1b;
+    font-family: "Noto Sans JP", sans-serif;
+    color: white;
+}
+
+/* 画面共通 */
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 15px;
+    background: radial-gradient(ellipse at center, #34205f 0%, #17132f 55%, #090b1b 100%);
+    color: white;
+    overflow: hidden;
+}
+
+/* 非表示の画面 */
+.screen.hidden {
+    display: none;
+}
+
+/* タイトル */
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #fff3d0;
+    text-shadow:
+        0 0 10px #c18cff,
+        0 0 25px #874bff;
+    letter-spacing: 3px;
+}
+
+.description {
+    color: #d8c8ff;
+    margin-bottom: 35px;
+}
+
+/* 画面全体をタップできることを示す */
+#startScreen {
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 箱の周りの光 */
+.box-area {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 300px;
+    margin: 30px auto;
+}
+
+.box-area::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(190, 120, 255, 0.45),
+        rgba(100, 50, 200, 0.15) 50%,
+        transparent 75%
+    );
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* 箱 */
+#omikujiBox {
+    position: relative;
+    z-index: 1;
+    width: 270px;
+    max-width: 80%;
+    height: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+    filter: drop-shadow(0 0 20px rgba(210, 160, 255, 0.7));
+    transition: transform 0.3s;
+}
+
+/* 箱を揺らす */
+.shake {
+    animation: shake 0.15s infinite;
+    filter: drop-shadow(0 0 30px #ffdc8a);
+}
+
+@keyframes shake {
+    0% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    50% { transform: translateX(10px) rotate(5deg); }
+    75% { transform: translateX(-10px) rotate(-5deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+
+/* タップ案内 */
+#message {
+    color: #ffe6a8;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    text-shadow: 0 0 12px #ffb84d;
+    animation: tapPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes tapPulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+/* 結果画像エリア */
+.result-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 20px 0;
+}
+
+.result-area.is-appearing {
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 結果画像 */
+#resultImage {
+    width: auto;
+    max-width: 90%;
+    max-height: 65vh;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+#resultImage:hover {
+    transform: scale(1.03);
+}
+
+/* 結果タイトル */
+#resultTitle {
+    font-size: 24px;
+    margin: 15px 0;
+    color: #ffe6a8;
+    text-shadow: 0 0 15px #ff9d43;
+}
+
+/* 戻るボタン */
+#backButton {
+    background-color: #b52d36;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#backButton:hover {
+    background-color: #8f2029;
+    transform: scale(1.05);
+}
+
+/* 画面いっぱい表示モーダル */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    cursor: zoom-out;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lightbox.hidden {
+    display: none;
+}
+
+#lightboxImage {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+}

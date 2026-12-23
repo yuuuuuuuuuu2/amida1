@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日のbestおんな</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 最初の画面 -->
+    <main id="startScreen" class="screen">
+        <h1>今日のおんな</h1>
+        <p class="description">今日の運勢を占ってみましょう！</p>
+
+        <div class="box-area">
+            <img id="omikujiBox" src="images/box.png" alt="おみくじの箱">
+        </div>
+
+        <p id="message">タッチしてきちがいを引いてね！</p>
+    </main>
+
+    <!-- 結果画面 -->
+    <main id="resultScreen" class="screen hidden">
+        <h1>今日のbestおんな</h1>
+
+        <div class="result-area">
+            <img id="resultImage" src="" alt="おみくじの結果">
+        </div>
+
+        <h2 id="resultTitle"></h2>
+
+        <button id="backButton">もう一度引く！</button>
+    </main>
+
+    <!-- 全画面表示モーダル -->
+    <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+        <img id="lightboxImage" src="" alt="拡大表示">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
