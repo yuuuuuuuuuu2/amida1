@@ -5,13 +5,45 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #090b1b;
-    font-family: "Noto Sans JP", sans-serif;
-    color: white;
+    background-color: #1f0a0e;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Sans JP", serif;
+    color: #fff6e0;
 }
 
-/* 画面共通 */
+/* ぽわっと光る演出（金×紅のやわらかい光） */
+.flash-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        circle,
+        rgba(255, 250, 224, 0.96) 0%,
+        rgba(246, 201, 107, 0.72) 45%,
+        rgba(140, 28, 38, 0.25) 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5000;
+}
+
+.flash-overlay.active {
+    animation: flashPowa 0.95s ease-out forwards;
+}
+
+@keyframes flashPowa {
+    0% {
+        opacity: 0;
+    }
+    30% {
+        opacity: 0.95;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* 画面共通（和風・お正月の模様＋金箔っぽい光） */
 .screen {
+    position: relative;
     width: 100%;
     min-height: 100vh;
     display: flex;
@@ -19,10 +51,57 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 30px 15px;
-    background: radial-gradient(ellipse at center, #34205f 0%, #17132f 55%, #090b1b 100%);
-    color: white;
+    padding: 36px 18px;
+    color: #fff6e0;
     overflow: hidden;
+    background-color: #2b0c12;
+    background-image:
+        /* 中央のやわらかい日の出・灯りの光 */
+        radial-gradient(ellipse at 50% 38%, rgba(255, 214, 128, 0.22) 0%, rgba(168, 32, 46, 0.28) 38%, rgba(28, 7, 12, 0.92) 78%),
+        /* 散らばる金箔っぽいドット */
+        radial-gradient(rgba(255, 224, 140, 0.55) 1px, transparent 1.6px),
+        radial-gradient(rgba(255, 205, 110, 0.35) 1.5px, transparent 2.2px),
+        /* 格子状の和柄（組子・市松のニュアンス） */
+        repeating-linear-gradient(
+            45deg,
+            rgba(245, 205, 120, 0.055) 0px,
+            rgba(245, 205, 120, 0.055) 1px,
+            transparent 1px,
+            transparent 26px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(245, 205, 120, 0.055) 0px,
+            rgba(245, 205, 120, 0.055) 1px,
+            transparent 1px,
+            transparent 26px
+        );
+    background-size:
+        100% 100%,
+        90px 90px,
+        140px 140px,
+        100% 100%,
+        100% 100%;
+    background-position:
+        center,
+        0 0,
+        40px 60px,
+        center,
+        center;
+}
+
+/* お正月の金枠（屏風・お札みたいな二重ボーダー） */
+.screen::before {
+    content: "";
+    position: fixed;
+    inset: 12px;
+    border: 1px solid rgba(245, 205, 120, 0.48);
+    box-shadow:
+        inset 0 0 0 4px rgba(43, 12, 18, 0.6),
+        inset 0 0 0 5px rgba(245, 205, 120, 0.25);
+    border-radius: 6px;
+    pointer-events: none;
+    z-index: 2;
 }
 
 /* 非表示の画面 */
@@ -34,16 +113,22 @@ body {
 h1 {
     font-size: 32px;
     margin-bottom: 10px;
-    color: #fff3d0;
+    color: #fff2cc;
     text-shadow:
-        0 0 10px #c18cff,
-        0 0 25px #874bff;
-    letter-spacing: 3px;
+        0 2px 0 #7a1c24,
+        0 0 14px rgba(245, 190, 90, 0.65);
+    letter-spacing: 5px;
+    position: relative;
+    z-index: 3;
 }
 
 .description {
-    color: #d8c8ff;
-    margin-bottom: 35px;
+    color: #f3dfc1;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    font-size: 14px;
+    position: relative;
+    z-index: 3;
 }
 
 /* 画面全体をタップできることを示す */
@@ -53,7 +138,7 @@ h1 {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* 箱の周りの光 */
+/* 箱の周りの光（初日の出・御光っぽい演出） */
 .box-area {
     position: relative;
     display: flex;
@@ -61,7 +146,8 @@ h1 {
     align-items: center;
     width: 100%;
     min-height: 300px;
-    margin: 30px auto;
+    margin: 24px auto;
+    z-index: 3;
 }
 
 .box-area::before {
@@ -72,20 +158,21 @@ h1 {
     border-radius: 50%;
     background: radial-gradient(
         circle,
-        rgba(190, 120, 255, 0.45),
-        rgba(100, 50, 200, 0.15) 50%,
+        rgba(255, 224, 145, 0.42) 0%,
+        rgba(205, 58, 62, 0.28) 48%,
         transparent 75%
     );
-    animation: glow 2s ease-in-out infinite alternate;
+    border: 1px solid rgba(245, 205, 120, 0.28);
+    animation: glow 2.2s ease-in-out infinite alternate;
 }
 
 @keyframes glow {
     from {
-        transform: scale(0.9);
-        opacity: 0.6;
+        transform: scale(0.92);
+        opacity: 0.7;
     }
     to {
-        transform: scale(1.15);
+        transform: scale(1.1);
         opacity: 1;
     }
 }
@@ -99,14 +186,14 @@ h1 {
     height: auto;
     cursor: pointer;
     touch-action: manipulation;
-    filter: drop-shadow(0 0 20px rgba(210, 160, 255, 0.7));
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 18px rgba(255, 210, 120, 0.55));
     transition: transform 0.3s;
 }
 
 /* 箱を揺らす */
 .shake {
     animation: shake 0.15s infinite;
-    filter: drop-shadow(0 0 30px #ffdc8a);
+    filter: drop-shadow(0 0 32px rgba(255, 225, 130, 0.95));
 }
 
 @keyframes shake {
@@ -119,23 +206,25 @@ h1 {
 
 /* タップ案内 */
 #message {
-    color: #ffe6a8;
-    font-size: 18px;
+    color: #ffe39a;
+    font-size: 17px;
     font-weight: bold;
     letter-spacing: 3px;
     margin-top: 20px;
-    text-shadow: 0 0 12px #ffb84d;
-    animation: tapPulse 1.2s ease-in-out infinite;
+    text-shadow: 0 0 12px rgba(255, 190, 70, 0.7);
+    animation: tapPulse 1.3s ease-in-out infinite;
+    position: relative;
+    z-index: 3;
 }
 
 @keyframes tapPulse {
     0%, 100% {
-        opacity: 0.6;
+        opacity: 0.65;
         transform: scale(1);
     }
     50% {
         opacity: 1;
-        transform: scale(1.08);
+        transform: scale(1.06);
     }
 }
 
@@ -147,6 +236,8 @@ h1 {
     align-items: center;
     flex: 1;
     padding: 20px 0;
+    position: relative;
+    z-index: 3;
 }
 
 .result-area.is-appearing {
@@ -164,7 +255,7 @@ h1 {
     }
 }
 
-/* 結果画像 */
+/* 結果画像（金枠の額縁っぽい雰囲気） */
 #resultImage {
     width: auto;
     max-width: 90%;
@@ -172,6 +263,9 @@ h1 {
     height: auto;
     object-fit: contain;
     cursor: zoom-in;
+    border-radius: 6px;
+    border: 2px solid rgba(245, 205, 120, 0.6);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     transition: transform 0.25s ease, filter 0.25s ease;
 }
 
@@ -184,24 +278,32 @@ h1 {
     font-size: 24px;
     margin: 15px 0;
     color: #ffe6a8;
-    text-shadow: 0 0 15px #ff9d43;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 0 #7a1c24, 0 0 15px rgba(255, 180, 70, 0.7);
+    position: relative;
+    z-index: 3;
 }
 
-/* 戻るボタン */
+/* 戻るボタン（金×紅のお正月ボタン） */
 #backButton {
-    background-color: #b52d36;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    padding: 15px 30px;
-    font-size: 17px;
+    background: linear-gradient(135deg, #c92a35 0%, #8f1a22 100%);
+    color: #fff3d1;
+    border: 1px solid rgba(245, 205, 120, 0.7);
+    border-radius: 999px;
+    padding: 14px 34px;
+    font-size: 16px;
+    font-family: inherit;
+    letter-spacing: 2px;
     cursor: pointer;
-    margin-top: 20px;
-    transition: background-color 0.2s, transform 0.2s;
+    margin-top: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s, filter 0.2s;
+    position: relative;
+    z-index: 3;
 }
 
 #backButton:hover {
-    background-color: #8f2029;
+    filter: brightness(1.12);
     transform: scale(1.05);
 }
 
@@ -210,7 +312,7 @@ h1 {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.94);
+    background: rgba(15, 5, 7, 0.95);
     display: flex;
     align-items: center;
     justify-content: center;
