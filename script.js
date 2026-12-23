@@ -7,6 +7,7 @@ const resultTitle = document.getElementById("resultTitle");
 const backButton = document.getElementById("backButton");
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
+const flashOverlay = document.getElementById("flashOverlay");
 
 const fortunes = [
     { image: "images/1.png", title: "きちがいおんな１" },
@@ -35,6 +36,13 @@ function pickRandomIndex() {
     return index;
 }
 
+function triggerFlash() {
+    if (!flashOverlay) return;
+    flashOverlay.classList.remove("active");
+    void flashOverlay.offsetWidth;
+    flashOverlay.classList.add("active");
+}
+
 function showResult(selectedFortune) {
     resultImage.src = selectedFortune.image;
     resultImage.alt = selectedFortune.title;
@@ -61,11 +69,16 @@ function drawOmikuji() {
     const selectedFortune = fortunes[pickRandomIndex()];
 
     setTimeout(() => {
-        box.classList.remove("shake");
-
         const loader = new Image();
-        loader.onload = () => showResult(selectedFortune);
+        loader.onload = () => {
+            triggerFlash();
+            setTimeout(() => {
+                box.classList.remove("shake");
+                showResult(selectedFortune);
+            }, 180);
+        };
         loader.onerror = () => {
+            box.classList.remove("shake");
             alert("画像が読み込めません。imagesフォルダを確認してください。");
             isDrawing = false;
         };
